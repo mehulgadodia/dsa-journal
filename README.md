@@ -1,7 +1,7 @@
 # Daily DSA
 
-One LeetCode problem a day, in Python. Each folder is a single problem: a
-clean solution in `solution.py` and short notes in `notes.md`.
+One LeetCode problem a day, in C. Each folder is a single problem: a
+standalone `solution.c` and short notes in `notes.md`.
 
 Problem statements are not copied here. Every `notes.md` links to the problem
 on LeetCode instead, so the notes stay mine and stay short.
@@ -10,21 +10,47 @@ on LeetCode instead, so the notes stay mine and stay short.
 
 ```
 0001-two-sum/
-  solution.py   Python 3 solution, docstring names the approach
+  solution.c    C solution: the LeetCode signature, plus main() with the
+                example tests as asserts, so it runs on its own
   notes.md      idea, complexity, what tripped me up
 tools/
   update_index.py   rebuilds the table below
+Makefile            compiles and runs a problem
 ```
 
 Folder names are the zero-padded LeetCode number plus a kebab-case slug:
 `0001-two-sum`, `0042-trapping-rain-water`, `0121-best-time-to-buy-and-sell-stock`.
 
+## Build and run
+
+`gcc` and `make` are required (gcc 9 or newer is fine).
+
+```bash
+make run FOLDER=0001-two-sum        # compile and run one problem
+make 0001-two-sum                   # same thing, shorter
+make all                            # every problem, one after another
+make                                # list the runnable problems
+make clean                          # drop build/
+```
+
+Each `solution.c` holds the exact LeetCode C function for that problem
+(`twoSum(int *nums, int numsSize, int target, int *returnSize)`,
+`maxProfit(int *prices, int pricesSize)`, and so on) and its own `main()`. The
+binary goes to `build/<folder>`, which is git-ignored. Everything is compiled
+with `-std=c17 -Wall -Wextra -O2`; pass `make CC=clang ...` to use another
+compiler.
+
+A `solution.c` must build and print `ok`, which means every assert in `main()`
+passed. A file that does not compile is not a solution yet.
+
 ## How to add a problem
 
 1. Copy an existing folder and rename it: `0042-trapping-rain-water` (four-digit
    number, kebab-case slug, all lowercase).
-2. Write `solution.py`: a clean Python 3 solution with a short docstring that
-   names the approach and its time and space complexity.
+2. Write `solution.c`: the LeetCode function signature for that problem, a
+   short comment at the top naming the approach and its time and space
+   complexity, and a `main()` that runs the examples with `assert` and prints
+   `ok`.
 3. Write `notes.md`, starting with the front-matter block:
 
    ```markdown
@@ -40,15 +66,18 @@ Folder names are the zero-padded LeetCode number plus a kebab-case slug:
    `leetcode` defaults to the first LeetCode URL found in the notes.
 4. Run `python3 tools/update_index.py` from the repo root. It rewrites the table
    below, sorted by problem number, and prints what changed.
+5. `make run FOLDER=0042-trapping-rain-water` and check it prints `ok`.
 
 Folders that do not match the naming pattern are skipped, so a scratch folder or
-an unfinished problem never breaks the index.
+an unfinished problem never breaks the index. The index links `solution.c`;
+a folder that still has only an old `solution.py` is listed too, linked to that
+file, until it is ported to C.
 
 ## Index
 
 <!-- BEGIN PROBLEM INDEX -->
 | Number | Problem | Topic | Date | Solution |
 | --- | --- | --- | --- | --- |
-| 0001 | [Two Sum](https://leetcode.com/problems/two-sum/) | Arrays & Hashing | 2026-12-20 | [solution.py](0001-two-sum/solution.py) |
-| 0121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Arrays / Greedy | 2026-12-20 | [solution.py](0121-best-time-to-buy-and-sell-stock/solution.py) |
+| 0001 | [Two Sum](https://leetcode.com/problems/two-sum/) | Arrays & Hashing | 2026-12-20 | [solution.c](0001-two-sum/solution.c) |
+| 0121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Arrays / Greedy | 2026-12-20 | [solution.c](0121-best-time-to-buy-and-sell-stock/solution.c) |
 <!-- END PROBLEM INDEX -->
