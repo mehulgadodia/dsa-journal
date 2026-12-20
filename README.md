@@ -80,4 +80,5 @@ file, until it is ported to C.
 | --- | --- | --- | --- | --- |
 | 0001 | [Two Sum](https://leetcode.com/problems/two-sum/) | Arrays & Hashing | 2026-12-20 | [solution.c](0001-two-sum/solution.c) |
 | 0121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Arrays / Greedy | 2026-12-20 | [solution.c](0121-best-time-to-buy-and-sell-stock/solution.c) |
+| 1143 | [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/) | Dynamic Programming | 2026-12-21 | [solution.c](1143-longest-common-subsequence/solution.c) |
 <!-- END PROBLEM INDEX -->
