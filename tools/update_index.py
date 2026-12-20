@@ -9,7 +9,11 @@ Every folder in the repo root named like 0001-two-sum is one problem. The
 script reads the front-matter block at the top of that folder's notes.md and
 rewrites the table between the BEGIN/END markers in README.md, sorted by
 problem number. Folders that do not match the naming pattern, or that have no
-solution.py yet, are skipped.
+solution.c yet, are skipped.
+
+Solutions are C now: solution.c is the real thing and gets linked from the
+index. A leftover solution.py still counts, so an old Python solution keeps
+showing up until it is ported, but the row links whichever file was found.
 """
 
 import re
@@ -18,6 +22,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
+
+# Checked in this order: C first, Python kept as a fallback.
+SOLUTION_NAMES = ("solution.c", "solution.py")
 
 BEGIN_MARKER = "<!-- BEGIN PROBLEM INDEX -->"
 END_MARKER = "<!-- END PROBLEM INDEX -->"
@@ -73,15 +80,18 @@ def collect_problems():
 
         match = FOLDER_RE.match(path.name)
         if not match:
-            if (path / "solution.py").exists():
+            if any((path / name).exists() for name in SOLUTION_NAMES):
                 warnings.append(
                     "skipped %s: folder name should look like 0042-trapping-rain-water"
                     % path.name
                 )
             continue
 
-        if not (path / "solution.py").exists():
-            warnings.append("skipped %s: no solution.py yet" % path.name)
+        solution = next(
+            (name for name in SOLUTION_NAMES if (path / name).exists()), None
+        )
+        if solution is None:
+            warnings.append("skipped %s: no solution.c yet" % path.name)
             continue
 
         notes_path = path / "notes.md"
@@ -98,6 +108,7 @@ def collect_problems():
                 "topic": meta.get("topic", ""),
                 "date": meta.get("date", ""),
                 "url": meta.get("leetcode") or (url_match.group(0) if url_match else ""),
+                "solution": solution,
             }
         )
 
@@ -125,13 +136,15 @@ def render_table(problems):
         else:
             problem_cell = title
         lines.append(
-            "| %04d | %s | %s | %s | [solution.py](%s/solution.py) |"
+            "| %04d | %s | %s | %s | [%s](%s/%s) |"
             % (
                 problem["number"],
                 problem_cell,
                 table_cell(problem["topic"]),
                 table_cell(problem["date"]),
+                problem["solution"],
                 problem["folder"],
+                problem["solution"],
             )
         )
     return "\n".join(lines)
