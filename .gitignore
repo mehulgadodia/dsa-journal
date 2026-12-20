@@ -1,3 +1,6 @@
+# Build output (make)
+build/
+
 # Byte-compiled / cache
 __pycache__/
 *.py[cod]
