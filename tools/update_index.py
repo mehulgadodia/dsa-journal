@@ -166,10 +166,12 @@ def render_table(problems):
             problem_cell = "[%s](%s)" % (title, problem["url"])
         else:
             problem_cell = title
+        # A standalone problem has no number: "-" in the Number column.
+        number_cell = "-" if problem["number"] is None else "%04d" % problem["number"]
         lines.append(
             "| %s | %s | %s | %s | [%s](%s/%s) |"
             % (
-                problem_label(problem),
+                number_cell,
                 problem_cell,
                 table_cell(problem["topic"]),
                 table_cell(problem["date"]),
