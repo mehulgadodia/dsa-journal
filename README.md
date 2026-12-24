@@ -20,6 +20,8 @@ Makefile            compiles and runs a problem
 
 Folder names are the zero-padded LeetCode number plus a kebab-case slug:
 `0001-two-sum`, `0042-trapping-rain-water`, `0121-best-time-to-buy-and-sell-stock`.
+A problem that is not from LeetCode gets a plain kebab-case name with no
+number, like `knapsack-01`.
 
 ## Build and run
 
@@ -46,7 +48,9 @@ passed. A file that does not compile is not a solution yet.
 ## How to add a problem
 
 1. Copy an existing folder and rename it: `0042-trapping-rain-water` (four-digit
-   number, kebab-case slug, all lowercase).
+   number, kebab-case slug, all lowercase). A problem that is not on LeetCode
+   gets just the kebab-case slug, like `knapsack-01`, and shows up after the
+   numbered problems in the index.
 2. Write `solution.c`: the LeetCode function signature for that problem, a
    short comment at the top naming the approach and its time and space
    complexity, and a `main()` that runs the examples with `assert` and prints
@@ -68,10 +72,9 @@ passed. A file that does not compile is not a solution yet.
    below, sorted by problem number, and prints what changed.
 5. `make run FOLDER=0042-trapping-rain-water` and check it prints `ok`.
 
-Folders that do not match the naming pattern are skipped, so a scratch folder or
-an unfinished problem never breaks the index. The index links `solution.c`;
-a folder that still has only an old `solution.py` is listed too, linked to that
-file, until it is ported to C.
+Folders with no solution file are skipped, so an unfinished problem never breaks
+the index. The index links `solution.c`; a folder that still has only an old
+`solution.py` is listed too, linked to that file, until it is ported to C.
 
 ## Index
 
@@ -81,4 +84,5 @@ file, until it is ported to C.
 | 0001 | [Two Sum](https://leetcode.com/problems/two-sum/) | Arrays & Hashing | 2026-12-20 | [solution.c](0001-two-sum/solution.c) |
 | 0121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Arrays / Greedy | 2026-12-20 | [solution.c](0121-best-time-to-buy-and-sell-stock/solution.c) |
 | 1143 | [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/) | Dynamic Programming | 2026-12-21 | [solution.c](1143-longest-common-subsequence/solution.c) |
+| knapsack-01 | 0/1 Knapsack | Dynamic Programming | 2026-12-24 | [solution.c](knapsack-01/solution.c) |
 <!-- END PROBLEM INDEX -->

@@ -72,8 +72,9 @@ Done. The README table is the running log.
 
 - `build/` holds the compiled binaries and is git-ignored, so `git status` stays
   clean after a `make`.
-- Folders that do not match `NNNN-kebab-slug` are skipped by the script, so
-  scratch folders are safe.
+- Folders with no solution file are skipped by the script, so scratch folders
+  are safe. A kebab-case folder name without the leading number (`knapsack-01`)
+  is indexed as a standalone problem, after the numbered ones.
 - A folder without `solution.c` is skipped too, so a problem in progress does
   not show up in the index until it is actually solved. A leftover
   `solution.py` is still indexed, linked to the `.py` file.
